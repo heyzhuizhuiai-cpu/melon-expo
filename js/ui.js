@@ -1,7 +1,6 @@
 // 介面：標籤、介紹卡、攤位列表、自動導覽、集章。鏡頭在 scene.js，文字在 info.js，圖形在 graphics.js
 (() => {
 const X = window.EXPO, I = window.INFO, G = window.GFX, $ = s => document.querySelector(s);
-document.querySelectorAll('[data-gfx]').forEach(e => { e.innerHTML = G.rind(1); });
 if (document.body.classList.contains('shot')) return;
 const card = $('#card'), list = $('#list'), tip = $('#tip'), by = Object.fromEntries(I.items.map((d, i) => [d.k, { ...d, i }])), zone = d => I.zones[d.z];
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };

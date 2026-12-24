@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2E7D46">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" as="image" href="assets/load.webp">
 <style>
 /* 字級以 1280×720 為準（1rem＝16px），螢幕越大字越大，投影時後排才看得到 */
 @font-face{font-family:'MN Sans TC';font-weight:100 900;font-display:swap;src:url(assets/NotoSansTC.woff) format('woff')}
@@ -26,7 +27,23 @@ html,body{height:100%;overflow:hidden;background:#E4EEE9;color:#1E2A1F;font-fami
 .bar{position:fixed;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;background:#FFFDF7}
 .bar button{font:inherit;font-weight:900;font-size:1.0625rem;min-height:3rem;padding:0 1.5rem;border:0;background:none;color:#1E2A1F;cursor:pointer;white-space:nowrap}
 .bar button:hover,.bar button:focus-visible{background:#2E7D46;color:#FFFDF7;outline:0}
-.wait{position:fixed;inset:0;display:grid;place-items:center;font-weight:900;font-size:1.25rem;pointer-events:none}.ok .wait{display:none}
+.wait{position:fixed;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}.done .wait,.shot .wait{display:none}body:not(.ok) .tag{z-index:5}
+/* 等待動畫：下半一片西瓜、上半三道聲波拱（跟著真實進度長出來）、小瓜龍在瓜上跳。
+   只動 transform 和 opacity，程式忙著搭場景時動畫也不會停 */
+.ld{animation:ldin .3s .2s both;text-align:center}.wait{background:#E4EEE9;transition:opacity .45s}.out .wait{opacity:0}.ld .em{transition:transform .45s ease-in}.out .em{transform:scale(1.12)}
+.em{position:relative;width:17rem;margin:0 auto;padding-top:8.5rem}
+.ar{position:absolute;bottom:50%;left:50%;width:var(--d);height:calc(var(--d)/2);margin-left:calc(var(--d)/-2);overflow:hidden;transform-origin:50% 100%;animation:ldpulse 1.2s calc(var(--n)*.1s) infinite;will-change:transform}
+.ar::before,.ar i{content:"";position:absolute;inset:0;border:1.3rem solid #CFDFD3;border-bottom:0;border-radius:var(--d) var(--d) 0 0}
+.ar i{border-color:var(--c);transform:rotate(-180deg);transform-origin:50% 100%;will-change:transform}
+.wait .em svg{display:block;width:100%;height:8.5rem;margin:0;animation:ldslice 1.2s infinite;will-change:transform}
+.em img{position:absolute;left:50%;bottom:calc(50% - .2rem);height:3.1rem;margin-left:-1.27rem;transform-origin:50% 100%;animation:ldhop 1.2s infinite;will-change:transform}
+.ld p{margin-top:1.125rem;font:900 1.25rem/1.4 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.ld small{display:block;min-height:1.4em;margin-top:.125rem;font-weight:400;font-size:.9375rem}
+@keyframes ldin{from{opacity:0}}
+@keyframes ldhop{0%,64%,100%{transform:none;animation-timing-function:ease-in-out}12%{transform:scale(1.14,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}32%{transform:translateY(-.75rem) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.4)}50%{transform:scale(1.12,.84)}}
+@keyframes ldslice{0%,48%,72%,100%{transform:none}54%{transform:translateY(.25rem)}}
+@keyframes ldpulse{0%,48%,85%,100%{transform:none}60%{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.ar,.em img,.wait .em svg{animation:none}.out .em{transform:none}}
+
 [hidden]{display:none!important}
 body:not(.ok) .bar,body:not(.ok) .row,body:not(.ok) #card{visibility:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
@@ -38,7 +55,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #name{font-weight:900;font-size:1.75rem;line-height:1.25;grid-column:2;outline:0;text-wrap:balance}
 #close{grid-column:3;grid-row:1/3;min-width:3.75rem;min-height:3rem;font-weight:700;font-size:0.9375rem}
 #body{overflow:auto;scrollbar-width:thin;scrollbar-color:#A9AE9C transparent;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
-.ph{aspect-ratio:2/1;overflow:hidden}.bn svg{display:block;width:100%;height:auto}.wait{text-align:center}.wait svg{display:block;width:min(26.25rem,76vw);height:3.875rem;margin-bottom:0.875rem}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{aspect-ratio:2/1;overflow:hidden}.bn svg{display:block;width:100%;height:auto}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph{position:relative}.many{aspect-ratio:3/2}.arw{position:absolute;top:0;bottom:0;width:3rem;display:grid;align-items:center;color:#1E2A1F}.arw svg{width:1.875rem;height:1.875rem;overflow:visible}.arw .o{stroke:#FFFDF7;stroke-width:7}.arw.l{left:0;justify-items:start;padding-left:0.25rem}.arw.r{right:0;justify-items:end;padding-right:0.25rem}.arw:hover{color:#2E7D46}.arw:hover svg{transform:scale(1.2)}
 .tabs{display:flex;background:#F1EEDD}.tabs button{flex:1;min-height:3rem;font-weight:700;font-size:1rem;white-space:nowrap}.tabs button:hover{background:#E4E0C8}.tabs button[aria-pressed=true]{background:#1E2A1F;color:#FFFDF7;font-weight:900}
 .tx{padding:1rem 1.25rem 1.125rem;font-size:1.0625rem;line-height:1.65}.tx p{text-wrap:pretty}.shop{font-weight:900}
@@ -72,14 +89,37 @@ button:focus-visible{outline:3px solid #1E2A1F;outline-offset:-3px}.lk:focus-vis
 #card footer button{min-height:44px;font-size:15px}#card footer small{display:inline;margin-right:6px}#card footer span{display:inline;font-size:15px}
 #list{max-height:calc(100% - 90px)}}
 /* 開不了 3D 時改看大圖 */
-.bad .wait{display:block;pointer-events:auto;overflow:auto;text-align:left;font-weight:400;font-size:1.0625rem;line-height:1.65}
+.bad .wait{display:block;opacity:1;pointer-events:auto;overflow:auto;text-align:left;font-weight:400;font-size:1.0625rem;line-height:1.65}
 .bad .logo,.bad .tag{display:none}.off{max-width:70rem;margin:0 auto;padding:1.25rem 1.25rem 2rem}.off h1{font-size:1.75rem;font-weight:900;line-height:1.35}.off img{display:block;width:100%;height:auto;max-height:64vh;object-fit:contain;object-position:left;margin:.75rem 0}
 .off nav{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.75rem}.off nav button{min-height:3rem;padding:0 1.25rem;font-weight:900;background:#FFFDF7}.off nav button[aria-pressed=true]{background:#1E2A1F;color:#FFFDF7}.off dl{margin-top:1rem}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="市集 3D 展場，拖曳旋轉、滾輪或雙指縮放"></canvas>
-<div class="wait"><div><span data-gfx></span>市集準備中…</div></div>
+<div class="wait"><div class="ld" role="status"><div class="em" aria-hidden="true"><div class="ar" style="--d:17rem;--n:2;--c:#E0636A"><i></i></div><div class="ar" style="--d:13.8rem;--n:1;--c:#D5CB62"><i></i></div><div class="ar" style="--d:10.6rem;--n:0;--c:#6EAD33"><i></i></div><svg viewBox="-85 0 170 85"><path d="M-85 0a85 85 0 0 0 170 0z" fill="#2E7D46"/><path d="M82.7 14.6L74.8 13.2M72.7 42.0L65.8 38.0M54.0 64.3L48.9 58.2M28.7 78.9L26.0 71.4M0.0 84.0L0.0 76.0M-28.7 78.9L-26.0 71.4M-54.0 64.3L-48.9 58.2M-72.7 42.0L-65.8 38.0M-82.7 14.6L-74.8 13.2" stroke="#6EAD33" stroke-width="11"/><path d="M-75 0a75 75 0 0 0 150 0z" fill="#FFFDF7"/><path d="M-69 0a69 69 0 0 0 138 0z" fill="#E0636A"/><path d="M-46 16q5 8 0 12q-5-4 0-12zM-23 24q5 8 0 12q-5-4 0-12zM0 17q5 8 0 12q-5-4 0-12zM23 24q5 8 0 12q-5-4 0-12zM46 16q5 8 0 12q-5-4 0-12zM-30 46q5 8 0 12q-5-4 0-12zM0 46q5 8 0 12q-5-4 0-12zM30 46q5 8 0 12q-5-4 0-12z" fill="#1E2A1F"/></svg><img src="assets/load.webp" alt=""></div><p>搬西瓜進場…</p><small></small></div></div>
+<script>
+// 等待動畫的進度：每載完一個檔案呼叫一次 MNLoad(下一段要走到哪, 慢慢走幾毫秒, 文字)；body 出現 ok（3D 準備好）就收掉
+(() => {
+  const b = document.body, w = document.querySelector('.wait'), ar = [...w.querySelectorAll('.ar i')].reverse(), p = w.querySelector('p'), t0 = performance.now();
+  if (new URLSearchParams(location.search).get('shot')) { b.classList.add('done'); window.MNLoad = () => {}; return; }
+  // 由內往外一道長滿才換下一道：先停在現在的位置，再把剩下的時間分給還沒長的部分
+  const set = (q, ms) => {
+    const at = ar.map(a => { const m = new DOMMatrix(getComputedStyle(a).transform), d = Math.atan2(m.b, m.a) * 180 / Math.PI; return d > 1 ? 0 : 1 + Math.min(0, d) / 180; });
+    const to = ar.map((_, i) => Math.max(at[i], Math.min(1, Math.max(0, q * 3 - i)))), all = to.reduce((s, v, i) => s + v - at[i], 0) || 1; let t = 0;
+    ar.forEach((a, i) => { a.style.transition = 'none'; a.style.transform = `rotate(${-180 + 180 * at[i]}deg)`; }); w.offsetWidth;
+    ar.forEach((a, i) => { const d = ms * (to[i] - at[i]) / all; a.style.transition = `transform ${d}ms ${t}ms linear`; a.style.transform = `rotate(${-180 + 180 * to[i]}deg)`; t += d; });
+  };
+  window.MNLoad = (q, ms, t) => { if (b.classList.contains('ok') || b.classList.contains('bad')) return; set(q, ms); if (t) p.textContent = t; };
+  const slow = setTimeout(() => { if (!b.classList.contains('bad')) w.querySelector('small').textContent = '網路有點慢，再等一下就好'; }, 9000);
+  new MutationObserver((_, o) => {
+    if (b.classList.contains('bad')) { clearTimeout(slow); o.disconnect(); return; } if (!b.classList.contains('ok')) return;
+    o.disconnect(); clearTimeout(slow); const quick = performance.now() - t0 < 700, end = () => { b.classList.add('out'); setTimeout(() => b.classList.add('done'), 480); };
+    if (quick) { end(); return; } p.textContent = '市集開張！'; w.querySelector('small').textContent = ''; set(1, 420); setTimeout(end, 680);
+  }).observe(b, { attributes: true, attributeFilter: ['class'] });
+  requestAnimationFrame(() => requestAnimationFrame(() => window.MNLoad(.33, 4000)));
+})();
+</script>
+
 <div id="pins" aria-hidden="true"></div>
 <img class="logo" src="assets/logo_green.png" alt="瓜點聲活">
 <div class="tag">示意圖｜後龍鎮公所前廣場（規劃中）</div>
@@ -111,10 +151,12 @@ button:focus-visible{outline:3px solid #1E2A1F;outline-offset:-3px}.lk:focus-vis
 })();
 </script>
 <script src="js/three.global.js"></script>
+<script>MNLoad(.8, 8000, "掛上旗子…")</script>
 <script>
 // 手機載小貼圖（條件跟 scene.js 的 mobile 一樣），電腦和簡報截圖用大的
 document.write(`<script src="js/atlas${!new URLSearchParams(location.search).get('shot') && (matchMedia('(pointer:coarse)').matches || innerWidth < 760) ? '_m' : ''}.js"><\/script>`);
 </script>
+<script>MNLoad(.9, 900, "搭攤位…")</script>
 <script src="js/sound.js"></script>
 <script src="js/info.js"></script>
 <script src="js/stamps.js"></script>
