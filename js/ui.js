@@ -53,6 +53,7 @@ function open(k, focus) {
   if (MN[k]) tx.append(stampRow(k)); if (k === 's2') tx.append(board());
   if (d.all) I.sounds.forEach(s => tx.append(sndBtn(s, 1)));
   if (d.a) { tx.append(el('p', 'lab', '這攤藏著的聲音')); tx.append(sndBtn(I.sounds.find(s => s.id === d.a))); }
+  if (d.l && !LOOP) { const a = el('a', 'lk', d.l[0]); a.href = d.l[1]; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', d.l[0] + '（另開新分頁）'); a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="3"/></svg>'); tx.append(a); } // 循環展示不放連結，免得展示畫面被帶走
   const n = [d.s && '店家為示意', d.r && d.r.some(r => /NT\$/.test(r[1])) && '價格為暫定', (d.a || d.all) && '聲音為示意音效', d.p && '圖片為模擬圖', (MN[k] || k === 's2') && '集章為線上體驗，不能兌換實體獎勵'].filter(Boolean); if (n.length) tx.append(el('p', 'nt', n.join('・')));
   card.hidden = false; document.body.classList.add('open'); foot(); syncSound(); aim(); pinsOn(); if (focus) $('#name').focus({ preventScroll: true });
 }

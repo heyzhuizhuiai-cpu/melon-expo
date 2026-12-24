@@ -49,7 +49,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:0.25rem 0.875rem;margin-top:0
 .snd[aria-pressed=true] i{background:#E0636A;color:#1E2A1F}
 .nt{font-size:0.8125rem;color:#5A6459;margin-top:0.875rem}
 #card footer{display:grid;grid-template-columns:1fr 1fr;flex:none}#card footer button{min-height:3.25rem;font-weight:900;font-size:1.0625rem;background:#F1EEDD}#card footer #next{background:#1E2A1F;color:#FFFDF7}
-button:focus-visible{outline:3px solid #1E2A1F;outline-offset:-3px}
+button:focus-visible{outline:3px solid #1E2A1F;outline-offset:-3px}.lk:focus-visible{outline:3px solid #1E2A1F;outline-offset:2px}
 #list{position:fixed;left:50%;bottom:calc(max(1.25rem,env(safe-area-inset-bottom)) + 3.625rem);transform:translateX(-50%);display:flex;background:#FFFDF7;max-width:calc(100vw - 1.75rem);max-height:calc(100% - 11.25rem);overflow:auto}
 #list section{min-width:8.875rem}#list h2{font-size:1.0625rem;font-weight:900}#list h2 button{display:flex;align-items:center;gap:0.5rem;font:inherit;padding:0.3125rem 0.875rem 0.3125rem 0.5rem;min-height:2.875rem}#list h2 button:hover{background:#1E2A1F;color:#FFFDF7}#list button{display:block;width:100%;text-align:left;font-weight:700;font-size:1rem;min-height:2.75rem;padding:0 1rem;white-space:nowrap}#list button:hover{background:#F1EEDD}
 @media(max-aspect-ratio:1/1){#card{--sheet:1;left:0;right:0;top:auto;bottom:0;width:auto;max-height:54%;padding-bottom:env(safe-area-inset-bottom)}.ph{aspect-ratio:2/1}#card header{padding:0.5rem 0.375rem 0.5rem 0.875rem}#icon .ic{width:3rem;height:3rem}#name{font-size:1.375rem}.bn svg{height:6.5rem}.many{aspect-ratio:16/9}.ph{max-height:29vh;width:100%}}
@@ -59,9 +59,11 @@ button:focus-visible{outline:3px solid #1E2A1F;outline-offset:-3px}
 .shot .logo{height:9.4vh;left:2.2vw;top:3.4vh}.shot .tag{font-size:1.75vh;padding:.75vh 1.3vh;right:2.2vw;bottom:3.4vh}
 @media(max-width:600px){.bar button{padding:0 0.8125rem;font-size:1rem}.pin.zone{font-size:1rem;padding:0.25rem 0.625rem 0.25rem 0.3125rem}.pin.zone .ic{width:1.75rem;height:1.75rem}.logo{height:4.125rem;left:0.875rem;top:0.875rem}.tag{font-size:0.75rem;right:0.875rem;top:0.875rem;bottom:auto}}
 @media(min-aspect-ratio:1/1){.ph:not(.many){max-height:20vh;width:100%}}
+.lk{display:flex;align-items:center;justify-content:space-between;min-height:3rem;margin-top:.875rem;padding:0 1rem;background:#2E7D46;color:#FFFDF7;font-weight:900;font-size:1.0625rem;text-decoration:none}.lk svg{width:1.375rem;height:1.375rem}.lk:hover{background:#1F5C34}
 .warn{margin-top:.625rem;padding:.25rem .75rem;background:#1E2A1F;color:#FFFDF7;font-weight:900;font-size:1.125rem;line-height:1.5}
 /* 小筆電（高度不到 820）：收緊間距，整張卡不用捲 */
-@media(min-aspect-ratio:1/1) and (max-height:820px){#card header{padding:.5rem .5rem .5rem 1rem}#icon .ic{width:3rem;height:3rem}#name{font-size:1.625rem}.ph:not(.many){max-height:18vh}.tx{padding:.75rem 1.25rem;line-height:1.55}dl{margin-top:.5rem;gap:.125rem .875rem}.stamp{margin-top:.5rem}.seal{width:3.625rem;height:3.625rem;padding:.5rem}.lab{margin-top:.5rem}.snd{margin-top:.375rem}.nt{margin-top:.5rem}.board{margin-top:.625rem}.rind svg{height:2.25rem;margin:.375rem 0 .625rem}.grid{gap:.375rem}#card footer button{min-height:3rem}}
+@media(min-aspect-ratio:1/1) and (min-width:761px){.lk{margin-top:.625rem;min-height:2.75rem}.board{margin-top:.625rem}.rind svg{height:2.25rem;margin:.375rem 0 .625rem}.board .seal{width:3.5rem;height:3.5rem;padding:.5rem}.grid{gap:.375rem}.nt{margin-top:.5rem}}
+@media(min-aspect-ratio:1/1) and (max-height:820px){#card header{padding:.5rem .5rem .5rem 1rem}#icon .ic{width:3rem;height:3rem}#name{font-size:1.625rem}.ph:not(.many){max-height:18vh}.tx{padding:.75rem 1.25rem;line-height:1.55}dl{margin-top:.5rem;gap:.125rem .875rem}.stamp{margin-top:.5rem}.seal{width:3.625rem;height:3.625rem;padding:.5rem}.lk{margin-top:.5rem;min-height:2.75rem}.lab{margin-top:.5rem}.snd{margin-top:.375rem}.nt{margin-top:.5rem}.board{margin-top:.625rem}.rind svg{height:2.25rem;margin:.375rem 0 .625rem}.grid{gap:.375rem}#card footer button{min-height:3rem}}
 /* 手機橫放 */
 @media(min-aspect-ratio:1/1) and (max-height:500px){
 .logo{height:58px;top:12px}.open .tag{right:auto;left:max(20px,env(safe-area-inset-left));bottom:12px;font-size:12px}
